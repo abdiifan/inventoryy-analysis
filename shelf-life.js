@@ -174,18 +174,18 @@
           if (!mat || !batch) continue;
 
           // Apply the same exclusion rules used everywhere else (filters.js),
-          // so Project Stock / non-medical / excluded-location materials never
-          // surface in "New Received Stock" even though this file is loaded
+          // so non-medical / excluded-location / Special Stock Type "W" materials
+          // never surface in "New Received Stock" even though this file is loaded
           // separately from the main inventory upload. "Material" is always
           // present; the other columns are only checked when the GR export
-          // happens to include them.
+          // happens to include them. Note: "Project Stock" (description or
+          // Special Stock Type "Q") is intentionally NOT excluded here.
           if (isNonMedicalCode(mat)) { excludedRows++; continue; }
           if ("Material Group Name" in r && isNonMedicalGroup(r["Material Group Name"])) { excludedRows++; continue; }
-          if ("Special Stock Type Description" in r && isProjectStockDescription(r["Special Stock Type Description"])) { excludedRows++; continue; }
           if ("Storage Location" in r && isExcludedStorageLocation(r["Storage Location"])) { excludedRows++; continue; }
           if ("Special Stock Type" in r) {
             const sst = String(r["Special Stock Type"]).trim().toUpperCase();
-            if (sst === "Q" || sst === "W") { excludedRows++; continue; }
+            if (sst === "W") { excludedRows++; continue; }
           }
 
           const posting = parseExpiryDate(r["Posting Date"]);
