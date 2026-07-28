@@ -3843,12 +3843,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("global-search-btn").addEventListener("click", runSearch);
-    document.getElementById("global-search-clear").addEventListener("click", clearSearch);
-    document.getElementById("global-search-input").addEventListener("keydown", e => {
+    const btn      = document.getElementById("global-search-btn");
+    const clearBtn = document.getElementById("global-search-clear");
+    const input    = document.getElementById("global-search-input");
+    const closeBtn = document.getElementById("global-search-results-close");
+    if (!btn || !clearBtn || !input || !closeBtn) {
+      console.warn("[global-search] one or more elements missing from the page — global search disabled.");
+      return;
+    }
+    btn.addEventListener("click", runSearch);
+    clearBtn.addEventListener("click", clearSearch);
+    input.addEventListener("keydown", e => {
       if (e.key === "Enter") runSearch();
     });
-    document.getElementById("global-search-results-close").addEventListener("click", hideResultsPanel);
+    closeBtn.addEventListener("click", hideResultsPanel);
   });
 })();
 // ═══════════════════════════════════════════════════════════════════════════
