@@ -78,8 +78,11 @@ function isNonMedicalGroup(groupName) {
 /**
  * Returns true if the Special Stock Type Description indicates Project Stock.
  *
- * This catches rows where the Special Stock Type code is not "Q" but the
- * description still resolves to "Project Stock" — both must be excluded.
+ * NOTE: As of this version, Project Stock rows (whether identified by this
+ * description or by Special Stock Type "Q") are NO LONGER excluded from
+ * pharmaceutical inventory analysis. This function is kept for reference /
+ * potential future use but is not currently called by script.js or
+ * shelf-life.js. Special Stock Type "W" is still excluded independently.
  */
 function isProjectStockDescription(description) {
   if (!description) return false;
