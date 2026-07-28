@@ -415,8 +415,7 @@ function loadFile(file) {
           const mat = String(r["Material"] || "").trim();
           if (!mat) return;
           const sst = String(r["Special Stock Type"]).trim().toUpperCase();
-          if (sst === "Q" || sst === "W" ||
-              isProjectStockDescription(r["Special Stock Type Description"]) ||
+          if (sst === "W" ||
               isNonMedicalCode(mat) ||
               isNonMedicalGroup(r["Material Group Name"]) ||
               isExcludedStorageLocation(r["Storage Location"]) ||
@@ -426,8 +425,7 @@ function loadFile(file) {
         });
 
         let df = trimmed
-          .filter(r => { const s = String(r["Special Stock Type"]).trim().toUpperCase(); return s !== "Q" && s !== "W"; })
-          .filter(r => !isProjectStockDescription(r["Special Stock Type Description"]))
+          .filter(r => { const s = String(r["Special Stock Type"]).trim().toUpperCase(); return s !== "W"; })
           .filter(r => !isNonMedicalCode(r["Material"]))
           .filter(r => !isNonMedicalGroup(r["Material Group Name"]))
           .filter(r => !isExcludedStorageLocation(r["Storage Location"]))
@@ -723,9 +721,8 @@ function applyPageFilter(page) {
     // Re-apply base exclusion rules (defence-in-depth)
     !isNonMedicalCode(r["Material"]) &&
     !isNonMedicalGroup(r["Material Group Name"]) &&
-    !isProjectStockDescription(r["Special Stock Type Description"]) &&
     !isExcludedStorageLocation(r["Storage Location"]) &&
-    (function(){ const s = String(r["Special Stock Type"] || "").trim().toUpperCase(); return s !== "Q" && s !== "W"; })() &&
+    (function(){ const s = String(r["Special Stock Type"] || "").trim().toUpperCase(); return s !== "W"; })() &&
     String(r["Inventory Valuation Type"] || "").trim() !== "" &&
     // Page-level plant / material group / valuation type / material filters
     (!plants.length    || plants.includes(r["Plant Name"])) &&
@@ -3230,9 +3227,8 @@ function renderConcentration() {
   const df = base.filter(r =>
     !isNonMedicalCode(r["Material"]) &&
     !isNonMedicalGroup(r["Material Group Name"]) &&
-    !isProjectStockDescription(r["Special Stock Type Description"]) &&
     !isExcludedStorageLocation(r["Storage Location"]) &&
-    (function(){ const s = String(r["Special Stock Type"] || "").trim().toUpperCase(); return s !== "Q" && s !== "W"; })() &&
+    (function(){ const s = String(r["Special Stock Type"] || "").trim().toUpperCase(); return s !== "W"; })() &&
     String(r["Inventory Valuation Type"] || "").trim() !== "" &&
     (!mgs.length      || mgs.includes(r["Material Group Name"])) &&
     (!valTypes.length || valTypes.includes(getValuationType(r)))
@@ -3843,20 +3839,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const btn      = document.getElementById("global-search-btn");
-    const clearBtn = document.getElementById("global-search-clear");
-    const input    = document.getElementById("global-search-input");
-    const closeBtn = document.getElementById("global-search-results-close");
-    if (!btn || !clearBtn || !input || !closeBtn) {
-      console.warn("[global-search] one or more elements missing from the page — global search disabled.");
-      return;
-    }
-    btn.addEventListener("click", runSearch);
-    clearBtn.addEventListener("click", clearSearch);
-    input.addEventListener("keydown", e => {
+    document.getElementById("global-search-btn").addEventListener("click", runSearch);
+    document.getElementById("global-search-clear").addEventListener("click", clearSearch);
+    document.getElementById("global-search-input").addEventListener("keydown", e => {
       if (e.key === "Enter") runSearch();
     });
-    closeBtn.addEventListener("click", hideResultsPanel);
+    document.getElementById("global-search-results-close").addEventListener("click", hideResultsPanel);
   });
 })();
 // ═══════════════════════════════════════════════════════════════════════════
@@ -3878,9 +3866,8 @@ function renderConcentration() {
   const df = base.filter(r =>
     !isNonMedicalCode(r["Material"]) &&
     !isNonMedicalGroup(r["Material Group Name"]) &&
-    !isProjectStockDescription(r["Special Stock Type Description"]) &&
     !isExcludedStorageLocation(r["Storage Location"]) &&
-    (function(){ const s = String(r["Special Stock Type"] || "").trim().toUpperCase(); return s !== "Q" && s !== "W"; })() &&
+    (function(){ const s = String(r["Special Stock Type"] || "").trim().toUpperCase(); return s !== "W"; })() &&
     String(r["Inventory Valuation Type"] || "").trim() !== "" &&
     (!mgs.length      || mgs.includes(r["Material Group Name"])) &&
     (!valTypes.length || valTypes.includes(getValuationType(r)))
